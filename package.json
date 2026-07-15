@@ -1,6 +1,6 @@
 {
   "name": "@jefferson-calmon/brink",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A promise-based confirm() for React. Await the user's decision before every critical action. Zero dependencies, fully themeable, accessible.",
   "keywords": [
     "react",
@@ -19,6 +19,9 @@
   ],
   "license": "MIT",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -40,6 +43,7 @@
     "build": "tsup && node scripts/postbuild.mjs",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "pub:patch": "npm version patch --no-git-tag-version && npm publish",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
