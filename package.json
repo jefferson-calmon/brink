@@ -1,0 +1,57 @@
+{
+  "name": "@jefferson-calmon/brink",
+  "version": "0.1.0",
+  "description": "A promise-based confirm() for React. Await the user's decision before every critical action. Zero dependencies, fully themeable, accessible.",
+  "keywords": [
+    "react",
+    "confirm",
+    "confirmation",
+    "dialog",
+    "modal",
+    "alert",
+    "promise",
+    "async",
+    "await",
+    "accessible",
+    "a11y",
+    "headless",
+    "sonner"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/postbuild.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  }
+}
