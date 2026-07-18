@@ -26,7 +26,7 @@ The naive way to build this is a hook you have to thread through every component
 brink follows sonner's model: a **module-level store** drives a **single mounted component**, and you trigger it with a **plain async function** from anywhere in your app: event handlers, effects, even outside React.
 
 ```tsx
-import { confirm } from 'brink'
+import { confirm } from '@jefferson-calmon/brink'
 
 async function onArchive() {
   if (await confirm({ title: 'Archive?' })) archive()
@@ -36,11 +36,11 @@ async function onArchive() {
 ## Install
 
 ```bash
-npm install brink
+npm install @jefferson-calmon/brink
 ```
 
 ```bash
-pnpm add brink
+pnpm add @jefferson-calmon/brink
 ```
 
 `react` and `react-dom` (>= 18) are peer dependencies.
@@ -50,8 +50,8 @@ pnpm add brink
 Mount `<Brink />` **once**, near the root of your app, and import the stylesheet.
 
 ```tsx
-import { Brink } from 'brink'
-import 'brink/styles.css'
+import { Brink } from '@jefferson-calmon/brink'
+import '@jefferson-calmon/brink/styles.css'
 
 export default function App() {
   return (
@@ -71,8 +71,8 @@ That's the entire setup. `<Brink />` renders nothing until a confirmation is req
 
 ```tsx
 // app/layout.tsx
-import { Brink } from 'brink'
-import 'brink/styles.css'
+import { Brink } from '@jefferson-calmon/brink'
+import '@jefferson-calmon/brink/styles.css'
 
 export default function RootLayout({ children }) {
   return (
@@ -245,7 +245,7 @@ interface ConfirmRenderProps {
 When `render` is provided, brink does **not** render its overlay, focus trap, or scroll lock, your dialog owns all of that. `onOpenChange` mirrors the Radix/shadcn `open` + `onOpenChange` contract, so wiring is a one-liner. This is the exact same shape as a hand-rolled shadcn confirmation, minus the boilerplate:
 
 ```tsx
-import { Brink } from 'brink'
+import { Brink } from '@jefferson-calmon/brink'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -304,7 +304,7 @@ Now `await confirm({ title, description, destructive, onConfirm })` from anywher
 `confirm` is bound to a module-level singleton store. For tests or isolated scopes you can create your own:
 
 ```ts
-import { createConfirmStore } from 'brink'
+import { createConfirmStore } from '@jefferson-calmon/brink'
 
 const store = createConfirmStore()
 ```
